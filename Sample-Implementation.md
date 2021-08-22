@@ -1,3 +1,24 @@
+This is a sample implementation in a fresh `Ionic + Angular` Project:
+
+`ionic info`:
+```
+Ionic:
+
+   Ionic CLI                     : 6.17.0
+   Ionic Framework               : @ionic/angular 5.6.14
+   @angular-devkit/build-angular : 12.1.4
+   @angular-devkit/schematics    : 12.2.2
+   @angular/cli                  : 12.1.4
+   @ionic/angular-toolkit        : 4.0.0
+
+Cordova:
+
+   Cordova CLI       : 10.0.0
+   Cordova Platforms : android 9.1.0
+```
+
+`src/app/home/home.page.spec.ts`:
+
 ```ts
 import {Platform} from '@ionic/angular';
 import {Component} from '@angular/core';
@@ -23,8 +44,8 @@ export class HomePage {
         this.remote + '/update.zip',
         {
           zipPassword: 'aDzEsCceP3BPO5jy',
-          onDownloadProgress: progress => console.log(progress),
-          onUnzipProgress: progress => console.log(progress)
+            onDownloadProgress: console.log,
+            onUnzipProgress: console.log
         }
     );
     await ApkUpdater.install();
